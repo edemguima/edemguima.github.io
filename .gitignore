@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-preview
+# Confidential case content and the password that encrypts it
+private/
+.env.local
+.env.*.local
+# Drafts (include confidential case text) and the local standalone preview
+content-drafts/
+preview-standalone.html
