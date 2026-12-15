@@ -1,5 +1,4 @@
 import { useSyncExternalStore } from "react";
-import blobs from "virtual:locked-cases";
 import type { CaseStudy, Locale } from "./types";
 
 /*
@@ -17,10 +16,15 @@ let version = 0;
 const listeners = new Set<() => void>();
 const emit = () => { version++; listeners.forEach((l) => l()); };
 
+type Cipher = { s: string; i: string; d: string };
+/** The ciphertext (several MB, images included) is its own chunk, fetched only when needed. */
+let blobsPromise: Promise<Record<string, Cipher>> | null = null;
+const loadBlobs = () => (blobsPromise ??= import("virtual:locked-cases").then((m) => m.default as Record<string, Cipher>));
+
 const b64 = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 
 async function decrypt(slug: string, password: string): Promise<Pair | null> {
-  const blob = blobs[slug];
+  const blob = (await loadBlobs())[slug];
   if (!blob || !crypto?.subtle) return null;
   try {
     const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"]);
@@ -43,7 +47,7 @@ export async function unlockCase(slug: string, password: string): Promise<boolea
   try { sessionStorage.setItem(STORE + slug, password.trim()); } catch { /* storage unavailable */ }
   emit();
   // Confidential cases share a password: open the others in the background too.
-  for (const other of Object.keys(blobs)) if (!(other in opened)) void decrypt(other, password.trim()).then((p) => {
+  for (const other of Object.keys(await loadBlobs())) if (!(other in opened)) void decrypt(other, password.trim()).then((p) => {
     if (!p) return;
     opened[other] = p;
     try { sessionStorage.setItem(STORE + other, password.trim()); } catch { /* ignore */ }
@@ -54,7 +58,7 @@ export async function unlockCase(slug: string, password: string): Promise<boolea
 
 export const getOpenedCase = (locale: Locale, slug: string): CaseStudy | undefined => opened[slug]?.[locale];
 
-export function openGate(slug: string) { gate = slug; emit(); }
+export function openGate(slug: string) { gate = slug; void loadBlobs(); emit(); }
 export function closeGate() { gate = null; emit(); }
 export const gateSlug = () => gate;
 
@@ -65,10 +69,15 @@ export function useLockedState() {
 export const isOpened = (slug: string) => slug in opened;
 
 /** Cases already unlocked in this tab reopen on reload; resolves when that is done. */
-export const restored: Promise<unknown> = Promise.all(
-  Object.keys(blobs).map((slug) => {
-    let saved: string | null = null;
-    try { saved = sessionStorage.getItem(STORE + slug); } catch { /* ignore */ }
-    return saved ? unlockCase(slug, saved) : null;
-  }),
-);
+export const restored: Promise<unknown> = (() => {
+  const saved: [string, string][] = [];
+  try {
+    for (let i = 0; i < sessionStorage.length; i++) {
+      const k = sessionStorage.key(i);
+      const v = k?.startsWith(STORE) ? sessionStorage.getItem(k) : null;
+      if (k && v) saved.push([k.slice(STORE.length), v]);
+    }
+  } catch { /* storage unavailable */ }
+  // Nothing was unlocked in this tab: don't download the ciphertext at all.
+  return Promise.all(saved.map(([slug, pw]) => unlockCase(slug, pw)));
+})();

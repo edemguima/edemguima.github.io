@@ -11,3 +11,7 @@ createRoot(document.getElementById("root")!).render(
     </LocaleProvider>
   </StrictMode>,
 );
+
+// The HTML-only loader in index.html covers the wait for this script; the app's own Loader
+// (same blue screen) is on top now, so the static one can go.
+requestAnimationFrame(() => document.getElementById("boot")?.remove());
