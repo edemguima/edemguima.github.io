@@ -669,14 +669,14 @@ a:hover .roll__char, a:focus-visible .roll__char { transform: translateY(-100%);
 
 /* Related */
 .cs-related { --muted: #a9a2bd; position: relative; padding: 30px 0 80px; }
-.cs-related__head { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin-bottom: 60px; }
-.cs-related__title { display: flex; align-items: center; gap: 20px; color: var(--muted); padding-left: var(--cs-col); }
+.cs-related__head { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 24px; margin-bottom: 60px; padding-left: var(--cs-col); max-width: calc(var(--cs-col) + 800px); }
+.cs-related__title { display: flex; align-items: center; gap: 20px; color: var(--muted); }
 .cs-related__title > span { flex: none; }
 .cs-related__badge { position: relative; width: 165px; height: 165px; display: grid; place-items: center; color: #1a1d39; }
 .cs-related__logo { color: var(--blue); transition: transform 0.8s var(--ease), color 0.4s; }
 .cs-related__badge:hover .cs-related__logo { transform: scale(1.06) rotate(-6deg); color: var(--lilac); }
 .cs-related__ring { position: absolute; inset: 0; display: grid; place-items: center; animation: spin 16s linear infinite; z-index: 1; }
-.cs-home { justify-self: end; display: inline-flex; align-items: center; gap: 16px; font: 600 19px var(--font-display); color: var(--muted); margin-right: 104px; transition: color 0.3s; }
+.cs-home { justify-self: end; display: inline-flex; align-items: center; gap: 16px; font: 600 19px var(--font-display); color: var(--muted); white-space: nowrap; transition: color 0.3s; }
 .cs-home__icon { flex: none; transition: transform 0.5s var(--ease); }
 .cs-home:hover { color: var(--blue); }
 .cs-home:hover .cs-home__icon { transform: translateY(-4px); }
@@ -701,8 +701,7 @@ a:hover .roll__char, a:focus-visible .roll__char { transform: translateY(-100%);
   .cs-hero__main { max-width: none; }
   .cs-scroll { display: none; }
   .cs-hero__row { column-gap: 56px; }
-  .cs-related__title { padding-left: 0; }
-  .cs-home { margin-right: 0; }
+  .cs-related__head { padding-left: 0; max-width: none; }
 }
 
 @media (max-width: 900px) {
