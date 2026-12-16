@@ -174,7 +174,7 @@ export const arcosSummaryPt: CaseSummary = {
   client: "Arcos Imobiliária",
   title: "Um site de imóveis que busca pelo jeito de viver",
   tags: ["Pesquisa", "Estratégia de produto", "UI", "Acessibilidade"],
-  theme: "yellow",
+  theme: "snow",
   href: "#case/arcos",
 };
 export const arcosSummaryEn: CaseSummary = {
