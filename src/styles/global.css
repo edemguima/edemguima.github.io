@@ -24,7 +24,13 @@
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-io: cubic-bezier(0.76, 0, 0.24, 1);
-  color-scheme: dark;
+  /* The site has its own fixed palette: ask browsers not to recolor it in dark mode. */
+  color-scheme: only light;
+}
+/* Declaring a dark-scheme block tells browsers with "force dark" (e.g. Samsung Internet)
+   that the page already handles dark mode, so they keep these exact colors. */
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: only light; --blue: #410ee7; --snow: #fff5fc; --mist: #ebe7f7; --white: #ffffff; }
 }
 
 *,
@@ -354,6 +360,7 @@ a:hover .roll__char, a:focus-visible .roll__char { transform: translateY(-100%);
 .job__company { font: 600 19px var(--font-display); transition: color 0.3s; }
 .job:hover .job__company { color: var(--pink); }
 .job__role { font-size: 19px; line-height: 1.5; color: var(--mist); }
+@media (max-width: 600px) { .job__role { font-size: 16px; } .section-head__note { font-size: 17px; } }
 .job__sep { margin-inline: 8px; }
 .job__period { white-space: nowrap; }
 .job__company { outline: none; }
