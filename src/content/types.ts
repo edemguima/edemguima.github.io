@@ -39,6 +39,8 @@ export interface Job {
   company: string;
   role?: string;
   period: string;
+  /** Short summary (max. 3 lines) shown on hover; always visible on mobile. */
+  summary?: string;
 }
 
 export interface Interest {

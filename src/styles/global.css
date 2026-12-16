@@ -356,6 +356,16 @@ a:hover .roll__char, a:focus-visible .roll__char { transform: translateY(-100%);
 .job__role { font-size: 15px; color: var(--mist); }
 .job__sep { margin-inline: 8px; }
 .job__period { white-space: nowrap; }
+.job__company { outline: none; }
+.job__company:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+.job__summary { display: grid; grid-template-rows: 0fr; opacity: 0; transform: translateY(-6px); transition: grid-template-rows 0.55s var(--ease), opacity 0.35s ease, transform 0.55s var(--ease); }
+.job__summary-inner { overflow: hidden; min-height: 0; max-width: 46ch; font-size: 15px; line-height: 1.5; color: var(--mist); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+.job:hover .job__summary, .job:focus-within .job__summary { grid-template-rows: 1fr; opacity: 1; transform: none; transition-delay: 0s, 0.1s, 0s; }
+@media (hover: none), (max-width: 900px) {
+  .job__summary { grid-template-rows: 1fr; opacity: 1; transform: none; }
+  .job:hover { transform: none; }
+}
+@media (max-width: 360px) { .job__summary-inner { font-size: 14px; } }
 
 .resume { display: inline-flex; align-items: center; flex-wrap: nowrap; margin-top: 44px; margin-left: 14px; max-width: 100%; }
 .resume__frame { position: relative; padding: 4px 10px; border: 1px solid var(--link); }

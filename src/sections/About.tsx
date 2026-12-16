@@ -24,8 +24,9 @@ export function About() {
             {ex.jobs.map((j, i) => (
               <Reveal as="li" key={j.company} delay={i * 0.1} className="job">
                 <span className="job__dot" />
-                <span className="job__company">{j.company}</span>
+                <span className="job__company" tabIndex={j.summary ? 0 : undefined}>{j.company}</span>
                 <span className="job__role">{j.role && <>{j.role}<span className="job__sep">•</span></>}<span className="job__period">{j.period}</span></span>
+                {j.summary && <span className="job__summary"><span className="job__summary-inner">{j.summary}</span></span>}
               </Reveal>
             ))}
           </ol>
