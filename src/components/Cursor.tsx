@@ -15,9 +15,17 @@ export function Cursor() {
   const ry = useSpring(y, { stiffness: 260, damping: 26, mass: 0.6 });
 
   useEffect(() => {
+    let dark = false;
     const move = (e: PointerEvent) => {
       x.set(e.clientX);
       y.set(e.clientY);
+      // On the light case page, the cursor turns pink again over blue areas so it never disappears.
+      const next = isOnBlue(e.clientX, e.clientY);
+      if (next !== dark) {
+        dark = next;
+        if (dark) document.body.dataset.cursorBg = "blue";
+        else delete document.body.dataset.cursorBg;
+      }
     };
     const leave = () => { x.set(-100); y.set(-100); };
     window.addEventListener("pointermove", move, { passive: true });
@@ -56,4 +64,25 @@ export function Cursor() {
       </motion.div>
     </div>
   );
+}
+
+/** True when the point sits on one of the blue areas of the page. */
+function isOnBlue(cx: number, cy: number) {
+  // Skip the fixed header: what matters is the page behind it.
+  const el = document.elementsFromPoint(cx, cy).find((n) => !n.closest(".header, .cursor"));
+  if (!el) return false;
+  if (el.closest(".cs-hero, .contact")) return true;
+  const cover = el.closest<HTMLElement>(".cs-coverwrap");
+  if (cover) {
+    // Its background is blue on the top band only (see .cs-coverwrap in global.css).
+    const top = cover.getBoundingClientRect().top;
+    const band = parseFloat(getComputedStyle(cover).paddingTop) + (innerWidth <= 600 ? 0.22 : 0.09) * innerWidth;
+    return cy < top + band;
+  }
+  const rel = el.closest(".cs-related");
+  if (rel && !el.closest(".rcard")) {
+    const grid = rel.querySelector(".cs-related__grid");
+    if (grid) return cy > grid.getBoundingClientRect().bottom - 200;
+  }
+  return false;
 }

@@ -147,7 +147,7 @@ export const homeEn: HomeContent = {
     scope: "Scope of work",
     scrollBadge: "SCROLL • TO • READ • ",
     related: ["You might", "also like"],
-    relatedBadge: "MORE CASES • MORE CASES • ",
+    relatedBadge: "THANK YOU • THANK YOU • THANK YOU • ",
     backHome: "Back to Home",
     imagePlaceholder: "Image",
   },

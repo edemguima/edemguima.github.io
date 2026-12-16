@@ -195,3 +195,20 @@ export const Eye = ({ open = false, ...p }: P & { open?: boolean }) => (
     <path className="eye__slash" d="M4 20 20 4" pathLength={1} />
   </svg>
 );
+
+/** Hand-drawn curved arrow pointing up-left (Figma "Go Home"). */
+export const ArrowCurved = (p: P) => (
+  <svg viewBox="0 0 40 40" {...p} {...base} strokeWidth={1.3}>
+    <path d="M37 37C24 35.5 11 27 6.5 5" />
+    <path d="M2 10.5 6.3 4.5l5.6 4.6" />
+  </svg>
+);
+
+/** Outline house (Figma "Back To Home"). */
+export const House = (p: P) => (
+  <svg viewBox="0 0 26 26" {...p} {...base} strokeWidth={1.2}>
+    <path d="M1.5 11.5 13 1.5l11.5 10" />
+    <path d="M4 9.5V25h18V9.5" />
+    <path d="M17 13h4" />
+  </svg>
+);

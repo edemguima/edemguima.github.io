@@ -116,7 +116,7 @@ export const homePt: HomeContent = {
     scope: "Escopo",
     scrollBadge: "ROLE • PARA • LER • ",
     related: ["Você também", "pode gostar"],
-    relatedBadge: "MAIS CASES • MAIS CASES • ",
+    relatedBadge: "OBRIGADO • OBRIGADO • OBRIGADO • ",
     backHome: "Voltar para a Home",
     imagePlaceholder: "Imagem",
   },

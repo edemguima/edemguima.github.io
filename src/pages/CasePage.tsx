@@ -6,7 +6,7 @@ import { getCaseSync, type CaseBlock, type CaseImage, type CaseStudy } from "../
 import { navigate } from "../router";
 import { scrollToTarget } from "../hooks/useSmoothScroll";
 import { cursorProps } from "../components/cursorStore";
-import { ArrowLong, Lock, Logo } from "../components/icons";
+import { ArrowCurved, ArrowLong, House, Lock, Logo } from "../components/icons";
 import { Reveal, Rule, SplitWords, ease, easeInOut } from "../components/motion";
 import { RotatingText } from "../components/RotatingText";
 
@@ -46,11 +46,11 @@ export function CasePage({ slug }: { slug: string }) {
               transition={{ type: "spring", stiffness: 120, damping: 14 }}
               {...cursorProps({ variant: "hidden" })}
             >
-              <span className="cs-related__ring"><RotatingText text={ui.relatedBadge} size={165} fontSize={13} padding={10} /></span>
-              <Logo width={40} height={37} />
+              <span className="cs-related__ring"><RotatingText text={ui.relatedBadge} size={165} fontSize={11} padding={6} /></span>
+              <Logo width={128} height={118} className="cs-related__logo" />
             </motion.button>
             <a href="#/" className="cs-home" onClick={(e) => { e.preventDefault(); navigate("#/"); }} {...cursorProps({ variant: "link" })}>
-              <span className="cs-home__icon"><ArrowLong dir="left" width={12} height={30} /></span>
+              <House className="cs-home__icon" width={26} height={26} />
               {ui.backHome}
             </a>
           </div>
@@ -65,9 +65,8 @@ export function CasePage({ slug }: { slug: string }) {
                     {c.locked && !getCaseSync(locale, c.slug) && <span className="rcard__lock"><Lock width={18} height={18} /></span>}
                   </span>
                   <span className="rcard__body">
-                    <span className="rcard__client">{c.client}</span>
+                    <span className="sr-only">{c.client}: </span>
                     <span className="rcard__title">{c.title}</span>
-                    <svg className="rcard__arrow" viewBox="0 0 24 12" width="24" height="12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
                   </span>
                 </a>
               </Reveal>
@@ -100,8 +99,8 @@ function CaseHero({ study }: { study: CaseStudy }) {
           transition={{ delay: 0.5, duration: 0.8, ease }}
           {...cursorProps({ variant: "link" })}
         >
-          <span className="cs-back__icon"><ArrowLong dir="left" width={12} height={30} /></span>
-          {ui.back}
+          <ArrowCurved className="cs-back__icon" width={38} height={38} />
+          <span className="cs-back__text">{ui.back}</span>
         </motion.a>
 
         <div className="cs-hero__main">
