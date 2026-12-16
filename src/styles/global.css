@@ -639,6 +639,7 @@ a:hover .roll__char, a:focus-visible .roll__char { transform: translateY(-100%);
 .cs-list { grid-column: 2; }
 .cs-text__body p { font-size: 20px; line-height: 1.7; }
 .cs-text__body > * + * { margin-top: 1em; }
+.cs-text__body strong, .cs-list__row strong, .cs-intro strong { font-weight: 700; }
 
 .cs-list { counter-reset: none; }
 .cs-list .rule { background: rgba(137, 112, 208, 0.45); opacity: 1; }

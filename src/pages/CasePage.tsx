@@ -1,3 +1,4 @@
+import { Rich } from "../components/Rich";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { useLocale } from "../i18n/LocaleContext";
@@ -126,7 +127,7 @@ function CaseHero({ study }: { study: CaseStudy }) {
               <span className="cs-scroll__ring"><RotatingText text={ui.scrollBadge} size={100} fontSize={9} padding={4} /></span>
               <ArrowLong width={9} height={26} className="bob" />
             </motion.button>
-            <Reveal delay={0.9} className="cs-intro"><p>{study.intro}</p></Reveal>
+            <Reveal delay={0.9} className="cs-intro"><p><Rich text={study.intro} /></p></Reveal>
             <div className="cs-scope">
               <Reveal delay={1}><span className="cs-label">{ui.scope}</span></Reveal>
               <ul>
@@ -172,7 +173,7 @@ function Block({ block, index, theme, placeholder, client }: { block: CaseBlock;
         <section className="cs-block cs-text container-wide">
           <SectionHead num={num} heading={block.heading} />
           <div className="cs-text__body">
-            {block.body.map((p, i) => <Reveal key={i} delay={0.1 + i * 0.08}><p>{p}</p></Reveal>)}
+            {block.body.map((p, i) => <Reveal key={i} delay={0.1 + i * 0.08}><p><Rich text={p} /></p></Reveal>)}
           </div>
         </section>
       );
@@ -186,7 +187,7 @@ function Block({ block, index, theme, placeholder, client }: { block: CaseBlock;
                 <Rule delay={i * 0.08} />
                 <Reveal delay={0.15 + i * 0.08} y={14} className="cs-list__row">
                   <span className="cs-list__dash" aria-hidden="true" />
-                  <span>{item}</span>
+                  <span><Rich text={item} /></span>
                 </Reveal>
               </li>
             ))}
