@@ -610,7 +610,7 @@ a:hover .roll__char, a:focus-visible .roll__char { transform: translateY(-100%);
 .cs-back:hover .cs-back__icon { transform: translate(-5px, -5px); }
 .cs-back:hover .cs-back__text { color: var(--pink); }
 .cs-hero__main { max-width: 1008px; }
-.cs-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; }
+.cs-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; max-width: 800px; }
 .cs-meta__client { font: 600 19px var(--font-display); }
 .cs-meta__year { font: 700 19px/1.34 var(--font-text); white-space: nowrap; }
 .cs-meta__year span { font: 400 19px/1.5 var(--font-text); color: var(--mist); margin-right: 16px; }
