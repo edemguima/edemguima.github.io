@@ -38,7 +38,7 @@ export const homePt: HomeContent = {
   cases: {
     ...en.cases,
     title: ["Cases em", "destaque"],
-    subtitle: "Como ajudei empresas a transformar ideias em experiências funcionais",
+    subtitle: "Como ajudei empresas a transformar ideias em experiências que convertem",
     viewCase: "Ver case",
     scrollBadge: "DON'T STOP ME NOW • DON'T STOP ME NOW • ",
     items: [
